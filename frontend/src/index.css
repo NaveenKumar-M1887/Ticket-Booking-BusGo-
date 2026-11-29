@@ -59,7 +59,7 @@ input:focus {
 button {
   width: 100%;
   padding: 10px;
-  background-color: #fcf803;
+  background-color: #0339fc;
   color: white;
   border: none;
   border-radius: 6px;
@@ -68,7 +68,7 @@ button {
 }
 
 button:hover {
-  background-color: #aedc15;
+  background-color: #c3ff00;
 }
 
 form p {
@@ -90,7 +90,7 @@ a {
   display: block;
   margin-top: 12px;
   text-align: center;
-  color: #2563eb;
+  color: #f45c0b;
   text-decoration: none;
 }
 
