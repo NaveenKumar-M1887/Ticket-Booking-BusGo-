@@ -7,7 +7,7 @@ function AdminLayout() {
         <h1 className="text-2xl font-bold">
           BusGo Admin Panel
         </h1>
-        <p className="mt-1 text-sm text-slate-900">
+        <p className="mt-1 text-sm text-slate-901">
           Manage BusGo
         </p>
       </header>
