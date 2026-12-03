@@ -13,8 +13,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-         <Route path ="/" element={<Login/>}/>
-        <Route path="/Login" element={<Navigate to="/login" />} />
+         <Route path ="/" element={<Navigate to="/login" />}/>
+        <Route path="/login" element={<Login/>} />
         <Route path="/search-buses" element={<SearchBuses />} />
         <Route path="/Register" element={<Register/>}/>
         <Route path="/dashboard" element={<Dashboard />} />
