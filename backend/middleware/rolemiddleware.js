@@ -1,4 +1,4 @@
-const authorizedrole = ( ... allowedRoles)=>{
+const authorizedrole = ( ...allowedRoles)=>{
 return (req, res, next) => {
 
      if(!req.user){
