@@ -8,6 +8,26 @@ const userRoutes = require("./routes/userRoute")
 const authRoutes = require("./routes/authRoutes")
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const app = express()
+const allowedorigin=[
+    "http://localhost:5173"
+]
+const corsOperaton={
+    origin:function(origin,callback){
+        if(!origin){
+            return callback(null,true)
+        }
+        if(allowedorigin.includes(origin)){
+            callback(null,true);
+        }else{
+            callback(new error("Not allowed by cors"))
+        }
+    },
+    method:["GET","POST","PUT","DELETE","PATCH"],
+allowedHeader:["Content-type","Authorization"]
+
+}
+
+app.use(cors(corsOperaton))
 app.use(cors())
 app.use(express.json())
 app.use("/api/users", userRoutes);

@@ -38,15 +38,10 @@ const registerUser = async (req, res) => {
         return res.status(200).json({
             success: true,
             message: "Data stored successfully",
-            data: {
-                id: data._id,
-                username: data.username,
-                email: data.email,
-                age: data.age
-            }
+            data: data
         });
 
-    } catch (error) {
+    } catch (error)     {
         if (error.name === "ValidationError") {
             return res.status(400).json({
                 success: false,
