@@ -30,7 +30,7 @@ function Register() {
     return (
         <div className="register">
             <h1>BusGo Register</h1>
-            <form onSubmit={handleSubmit(onSubmit, (errors) => console.log(errors))}>
+            <form onSubmit={handleSubmit(onSubmit)}>
                 <label htmlFor="username">Name</label>
                 <input type="text" id="name" placeholder="Enter your name" required {...register("username")}/>
                 <p>{errors.name?.message}</p>
