@@ -4,8 +4,8 @@ const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
-const userRoutes = require("./routes/userRoute")
 const authRoutes = require("./routes/authRoutes")
+const userRoutes = require("./routes/userRoute")
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter= require("./middleware/ratelimitmiddleware");
 const app = express()
@@ -31,16 +31,12 @@ allowedHeader:["Content-type","Authorization"]
 app.use(cors(corsOperaton))
 app.use(express.json())
 app.use(limiter)
-
+app.use("/api/users",limiter, userRoutes);
+app.use("/api/users", limiter,authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/users", authRoutes);
-app.get("/api/get", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "Backend connected successfully"
-    });
-});
+
 app.use(errormiddleware);
-app.listen(5001,()=>{
-    console.log("Server is running on port 5001")
+app.listen(5002,()=>{
+    console.log("Server is running on port 5002")
 })
