@@ -11,7 +11,7 @@ const limiter= require("./middleware/ratelimitmiddleware");
 const app = express()
 const allowedorigin=[
     "http://localhost:5173",
-    "ticket-booking-bus-go.vercel.app"
+    "https://ticket-booking-bus-go.vercel.app"
 ]
 const corsOperaton={
     origin:function(origin,callback){
