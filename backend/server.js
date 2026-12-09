@@ -32,8 +32,8 @@ allowedHeaders:["Content-type","Authorization"]
 app.use(cors(corsOperaton))
 app.use(express.json())
 app.use(limiter)
-app.use("/api/auth", authRoutes);
-app.use("/api/users",limiter, userRoutes);
+app.use("/api/users", authRoutes);
+app.use("/api/users", limiter, userRoutes);
 
 app.use(errormiddleware);
 app.listen(5002,()=>{
