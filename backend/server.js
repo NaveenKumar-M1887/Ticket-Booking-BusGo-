@@ -36,6 +36,18 @@ app.use("/api/users", authRoutes);
 app.use("/api/users", limiter, userRoutes);
 
 app.use(errormiddleware);
-app.listen(5002,()=>{
-    console.log("Server is running on port 5002")
-})
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(5002, "0.0.0.0", () => {
+            console.log("Server is running on port 5002");
+        });
+
+    } catch (error) {
+        console.log("MongoDB connection failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
