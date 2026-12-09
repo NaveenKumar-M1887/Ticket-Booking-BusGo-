@@ -10,7 +10,8 @@ const errormiddleware = require("./middleware/errorhandlingmiddleware");
 const limiter= require("./middleware/ratelimitmiddleware");
 const app = express()
 const allowedorigin=[
-    "http://localhost:5173"
+    "http://localhost:5173",
+    "ticket-booking-bus-go.vercel.app"
 ]
 const corsOperaton={
     origin:function(origin,callback){
@@ -20,21 +21,19 @@ const corsOperaton={
         if(allowedorigin.includes(origin)){
             callback(null,true);
         }else{
-            callback(new error("Not allowed by cors"))
+            callback(new Error("Not allowed by cors"))
         }
     },
-    method:["GET","POST","PUT","DELETE","PATCH"],
-allowedHeader:["Content-type","Authorization"]
+    methods:["GET","POST","PUT","DELETE","PATCH"],
+allowedHeaders:["Content-type","Authorization"]
 
 }
 
 app.use(cors(corsOperaton))
 app.use(express.json())
 app.use(limiter)
+app.use("/api/auth", authRoutes);
 app.use("/api/users",limiter, userRoutes);
-app.use("/api/users", limiter,authRoutes);
-app.use("/api/users", userRoutes);
-app.use("/api/users", authRoutes);
 
 app.use(errormiddleware);
 app.listen(5002,()=>{
