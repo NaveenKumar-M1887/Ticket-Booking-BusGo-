@@ -3,7 +3,6 @@ const cors = require("cors")
 const connectDB = require("./config/db")
 const dotenv = require("dotenv")
 dotenv.config()
-connectDB()
 const authRoutes = require("./routes/authRoutes")
 const userRoutes = require("./routes/userRoute")
 const errormiddleware = require("./middleware/errorhandlingmiddleware");
