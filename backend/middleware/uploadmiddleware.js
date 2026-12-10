@@ -9,7 +9,7 @@ const upload=multer({
         if(file.mimetype.startsWith("image/")){
             cb(null,true)
         }else{
-            cb(new error("only the image files are allowed"))
+            cb(new error("only the image files are allowed."))
         }
     }
 });
